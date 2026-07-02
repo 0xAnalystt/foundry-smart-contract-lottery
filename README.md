@@ -73,3 +73,32 @@ forge coverage --report summary --no-match-coverage "script|mocks/"
 ## License
 - MIT
 
+## Deployment
+This project uses a foundry development script together with helperconfig to automate deployment
+the deployment script automatically
+- detects the active network
+- loads the correct network configuration
+- creates and funds a chainlink VRF subscription when deploying locally
+- deploys the raffle contract
+- registers the deployed contract as a VRF consumer
+
+- Deploy locally
+  start a local anvil node
+  '''bash
+  anvil
+  '''
+
+  in another terminal, deploy protocol:
+  '''bash
+  forge script script/DeployRaffle.s.sol --rpc-url-http://127.0.0.1:8545 --broadcast
+  '''
+
+  - Deploy to sepolia
+configure the following enviroment variables in your .env file
+- SEPOLIA_RPC_URL
+- PRIVATE_KEY
+- ETHERSCAN_API_KEY (optional for contract verification)
+  
+  - Deploy protocol
+  '''bash
+  forge script script/DeployRaffle.s.sol --rpc-url $SEPOLIA_RPC_URL --broadcast
