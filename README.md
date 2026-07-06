@@ -1,5 +1,5 @@
-# Smart Contract Lottery 
-a decentralized raffle protocol, built with solidity and foundry that uses chainlink VRF for verifiable randomness and chainlink automation to actually select a winner
+# A Decentralized Raffle Raffle Protocol 
+a decentralized raffle protocol, built with solidity and foundry that uses chainlink VRF v2.5 for verifiable randomness and chainlink automation for autonomous winner selection. The contract is deployed, verified and tested on the ethereum seploia testnet.
 
 ## Features
 - Enter the raffle by paying entrance fee
@@ -8,6 +8,9 @@ a decentralized raffle protocol, built with solidity and foundry that uses chain
 - Randomnly select a winner
 - Transfer the prize pool to the winner
 - Reset the raffle for the next round
+- Deploy and interact with the contract on sepolia
+- Verified source code on etherscan
+- On-chain interaction through etherscan write contract
   
   ## Architecture / Workflow
   1. Users enter the raffle
@@ -67,6 +70,7 @@ forge coverage --report summary --no-match-coverage "script|mocks/"
 ## Author
 - 0xAnalyst x Cyfrin
 - GitHub: https://github.com/0xAnalystt
+- 
 - LinkedIn:https://www.linkedin.com/in/hamatan-fidelis-19711b398/
 - X: https//x.com/0xunderdogg
 
@@ -102,3 +106,53 @@ configure the following enviroment variables in your .env file
   - Deploy protocol
   '''bash
   forge script script/DeployRaffle.s.sol --rpc-url $SEPOLIA_RPC_URL --broadcast
+
+  ## Deployment Checklist
+  the deployment process followed this step
+  - Configured helper config for the target network
+  - Create or reuse a chainlinkVRF subscription
+  - Fund the VRF subscription with link
+  - Register the deployed raffle contract to ethereum sepolia
+  - Verify the contrac source code on etherscan
+  - Connect metamask to etherscan write contract
+  - Test enterRaffle()
+  - Verify contract state through read contract
+  - Execute performUpkeep()
+  - Confirm the VRF randomness request was emitted
+  - Monitor the VRF request through chaiinlink dashboard
+
+## Live deployment
+Network
+- Ethereum Sepolia
+
+Status:
+- Contract deployed
+- Source code verified
+- VRF subscription connected
+- Consumer registered
+- Successfully interacted with on-chain
+
+## Contract information
+
+Contract address:
+0x5F3C8658699a400e55A5BA52c258FCC4b3655573
+
+Verification:
+Verified on sepolia etherscan
+
+Network:
+Ethereum Sepolia
+
+## What i learned
+This project provided hands on 
+
+- Solidity smart contract development
+- Foundry deployment scripts
+- Multi-network configuration
+- Enviroment variable management
+- Chainlink VRF v2.5
+- Chainlink automation
+- Deploying to sepolia
+- Contract verification on Etherscan
+- Reading and writing to deployed contracts 
+- Debugging live blockchain transcations
